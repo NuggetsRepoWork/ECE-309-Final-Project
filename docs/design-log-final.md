@@ -5,13 +5,13 @@
 
 ## 1. LRU cache: why get and put are O(1)
 
-The cache is an unordered*map from a key to a Node\* and a doubly linked list. head* is the most recent node and tail\_ is the least used one.
+The cache is an unordered_map from a key to a Node* and a doubly linked list. head_ is the most recent node and tail_ is the least used one.
 
-For a get() hit on a middle node X (call the node before it A and the one after it B) the pointer changes go like this. unlink(X) sets A->next = B and B->prev = A and then X->prev and X->next both get set to nullptr. After that push*front(X) sets X->prev = nullptr and X->next = head* and then the old head->prev = X and head* = X. tail* never changes since X was in the middle.
+For a get() hit on a middle node X (call the node before it A and the one after it B) the pointer changes go like this. unlink(X) sets A->next = B and B->prev = A and then X->prev and X->next both get set to nullptr. After that push_front(X) sets X->prev = nullptr and X->next = head_ and then the old head_->prev = X and head_ = X. tail_ never changes since X was in the middle.
 
-For a put() of a new key when the cache is full worked as follows: victim = tail* unlink(victim) sets P->next = nullptr where P is the node before the victim, then tail* = P, and the victim's own prev and next become nullptr. Then I erase the victim's key from the map and delete the node. The new node goes through push*front (node->next = head*, head*->prev = node, head* = node) and then map\_[key] = node.
+For a put() of a new key when the cache is full it works as follows: victim = tail_, then unlink(victim) sets P->next = nullptr where P is the node before the victim, then tail_ = P, and the victim's own prev and next become nullptr. Then I erase the victim's key from the map and delete the node. The new node goes through push_front (node->next = head_, head_->prev = node, head_ = node) and then map_[key] = node.
 
-Both are O(1) because there is no loop in them. The map hands me the node pointer right away so I never walk the list, and tail\_ points straight at the least recently used node so I never search for it. Every pointer change is a set number of steps no matter how big the cache is and the hash lookup is O(1) on average.
+Both are O(1) because there is no loop in them. The map hands me the node pointer right away so I never walk the list, and tail_ points straight at the least recently used node so I never search for it. Every pointer change is a set number of steps no matter how big the cache is and the hash lookup is O(1) on average.
 
 ## 2. Heap and top_k
 
@@ -34,6 +34,8 @@ When the ids come in sequential order every new id is bigger than everything alr
 ## 4. Three colors in DFS
 
 White means not visited, gray means the node is on the path we are currently on, and black means its finished.A cycle is only real when DFS runs into a gray node, meaning one that's still on the current path. If I only had visited and not visited I couldn't tell a gray node from a black one so I called every repeat visit a cycle.
+
+Small example, a diamond. a needs b and c, and both b and c need d. DFS goes a, b, d and d finishes. Then it goes to c and c sees d. A two color version says d was already visited and reports a cycle, but d is finished (black) and not on the path a -> c, so there is no cycle.
 
 ## 5. Inverted index vs. linear scan
 
