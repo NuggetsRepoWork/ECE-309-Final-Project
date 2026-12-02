@@ -1,7 +1,7 @@
 # Final Project Design Log
 
 **Author:** Christopher Cornejo · **P2 code used:** my own · **P3 code used:** my own. Code was not edited from P3 results
-**Tools used:** I used Claude to help understand scope, fix syntax errors, basic debugging, and to explain concepts better to me when W3 Schools and class zybooks failed. Linux was used in order to test the code to ensure it meet requirmenets. W3 Schools was also used in order to help with concepts as I learned syntax and coding methods.
+**Tools used:** I used Claude to help understand scope, fix syntax errors and improve the styling of the code to be neat and not sloppy, basic debugging, and to explain concepts better to me when W3 Schools and class zybooks failed. Linux was used in order to test the code to ensure it meet requirements. W3 Schools was also used in order to help with concepts as I learned syntax and coding methods.
 
 ## 1. LRU cache: why get and put are O(1)
 
